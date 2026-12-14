@@ -1,0 +1,48 @@
+<TEST NAME="TEST1" FILE="Calculator.java">
+ <VERSION NUMBER="1" CHECKED="TRUE">
+     <LOCATION ORIG="1" NEW="1" />
+     <LOCATION ORIG="3" NEW="3" />
+     <LOCATION ORIG="4" NEW="4" />
+     <LOCATION ORIG="7" NEW="7" />
+     <LOCATION ORIG="8" NEW="8" />
+     <LOCATION ORIG="11" NEW="11" />
+     <LOCATION ORIG="12" NEW="12" />
+     <LOCATION ORIG="13" NEW="13" />
+     <LOCATION ORIG="16" NEW="16" />
+     <LOCATION ORIG="17" NEW="17" />
+     <LOCATION ORIG="18" NEW="18" />
+     <LOCATION ORIG="21" NEW="21" />
+     <LOCATION ORIG="24" NEW="24" />
+     <LOCATION ORIG="25" NEW="25" />
+     <LOCATION ORIG="26" NEW="26" />
+     <LOCATION ORIG="27" NEW="27" />
+     <LOCATION ORIG="33" NEW="33" />
+     <LOCATION ORIG="34" NEW="34" />
+     <LOCATION ORIG="35" NEW="35" />
+     <LOCATION ORIG="36" NEW="36" />
+     <LOCATION ORIG="37" NEW="37" />
+ </VERSION>
+ <VERSION NUMBER="2" CHECKED="TRUE">
+     <LOCATION ORIG="1" NEW="1" />     <!-- class header, unchanged -->
+     <LOCATION ORIG="3" NEW="4" />     <!-- add: shifted down by new comment, params renamed -->
+     <LOCATION ORIG="4" NEW="5" />     <!-- edited: a + b -> x + y -->
+     <LOCATION ORIG="7" NEW="9" />     <!-- subtract: shifted by two comments, params renamed -->
+     <LOCATION ORIG="8" NEW="10" />    <!-- edited: a - b -> x - y -->
+     <LOCATION ORIG="11" NEW="21" />   <!-- multiply: moved below divide -->
+     <LOCATION ORIG="12" NEW="22" />   <!-- merged: a * b now computed directly in the return -->
+     <LOCATION ORIG="13" NEW="-1" />   <!-- deleted: return result no longer needed -->
+     <LOCATION ORIG="16" NEW="13" />   <!-- divide: moved above multiply -->
+     <LOCATION ORIG="17" NEW="14" />   <!-- edited: b == 0 -> y == 0 -->
+     <LOCATION ORIG="18" NEW="15" />   <!-- edited: error message reworded -->
+     <LOCATION ORIG="21" NEW="18" />   <!-- edited: a / b -> x / y -->
+     <LOCATION ORIG="24" NEW="-1" />   <!-- deleted: power method removed -->
+     <LOCATION ORIG="25" NEW="-1" />   <!-- deleted: power method removed -->
+     <LOCATION ORIG="26" NEW="-1" />   <!-- deleted: power method removed -->
+     <LOCATION ORIG="27" NEW="-1" />   <!-- deleted: power method removed -->
+     <LOCATION ORIG="33" NEW="30" />   <!-- unchanged, shifted -->
+     <LOCATION ORIG="34" NEW="31" />   <!-- split: Add/Subtract print became two lines; first part maps here -->
+     <LOCATION ORIG="35" NEW="33" />   <!-- unchanged, shifted -->
+     <LOCATION ORIG="36" NEW="34" />   <!-- unchanged, shifted -->
+     <LOCATION ORIG="37" NEW="-1" />   <!-- deleted: power print removed -->
+ </VERSION>
+</TEST>

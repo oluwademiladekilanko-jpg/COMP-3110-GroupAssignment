@@ -1,0 +1,44 @@
+<TEST NAME="TEST2" FILE="Library.java">
+ <VERSION NUMBER="1" CHECKED="TRUE">
+     <LOCATION ORIG="1" NEW="1" />
+     <LOCATION ORIG="3" NEW="3" />
+     <LOCATION ORIG="4" NEW="4" />
+     <LOCATION ORIG="5" NEW="5" />
+     <LOCATION ORIG="7" NEW="7" />
+     <LOCATION ORIG="8" NEW="8" />
+     <LOCATION ORIG="9" NEW="9" />
+     <LOCATION ORIG="10" NEW="10" />
+     <LOCATION ORIG="13" NEW="13" />
+     <LOCATION ORIG="14" NEW="14" />
+     <LOCATION ORIG="17" NEW="17" />
+     <LOCATION ORIG="18" NEW="18" />
+     <LOCATION ORIG="21" NEW="21" />
+     <LOCATION ORIG="22" NEW="22" />
+     <LOCATION ORIG="26" NEW="26" />
+     <LOCATION ORIG="27" NEW="27" />
+     <LOCATION ORIG="30" NEW="30" />
+     <LOCATION ORIG="31" NEW="31" />
+     <LOCATION ORIG="32" NEW="32" />
+ </VERSION>
+ <VERSION NUMBER="2" CHECKED="TRUE">
+     <LOCATION ORIG="1" NEW="4" />     <!-- class header, shifted down by imports -->
+     <LOCATION ORIG="3" NEW="6" />     <!-- field unchanged, shifted -->
+     <LOCATION ORIG="4" NEW="-1" />    <!-- deleted: bookAge field removed -->
+     <LOCATION ORIG="5" NEW="8" />     <!-- field unchanged, shifted -->
+     <LOCATION ORIG="7" NEW="15" />    <!-- constructor: arguments removed, now takes none -->
+     <LOCATION ORIG="8" NEW="25" />    <!-- moved into submitBook -->
+     <LOCATION ORIG="9" NEW="-1" />    <!-- deleted: bookAge assignment removed -->
+     <LOCATION ORIG="10" NEW="26" />   <!-- moved into submitBook -->
+     <LOCATION ORIG="13" NEW="55" />   <!-- getter moved down -->
+     <LOCATION ORIG="14" NEW="56" />   <!-- getter moved down -->
+     <LOCATION ORIG="17" NEW="-1" />   <!-- deleted: getBookAge removed -->
+     <LOCATION ORIG="18" NEW="-1" />   <!-- deleted: getBookAge removed -->
+     <LOCATION ORIG="21" NEW="59" />   <!-- getter moved down -->
+     <LOCATION ORIG="22" NEW="60" />   <!-- getter moved down -->
+     <LOCATION ORIG="26" NEW="64" />   <!-- toString moved down -->
+     <LOCATION ORIG="27" NEW="65" />   <!-- edited: age removed from output -->
+     <LOCATION ORIG="30" NEW="68" />   <!-- main moved down -->
+     <LOCATION ORIG="31" NEW="69" />   <!-- edited: no-argument constructor -->
+     <LOCATION ORIG="32" NEW="-1" />   <!-- deleted: replaced by submitBook/showBooks calls -->
+ </VERSION>
+</TEST>

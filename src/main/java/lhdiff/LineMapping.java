@@ -23,6 +23,6 @@ public class LineMapping {
 
     @Override
     public String toString() {
-        return oldLine + "-" + newLine;
+        return oldLine + " " + newLine;
     }
 }

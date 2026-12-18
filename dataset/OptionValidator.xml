@@ -1,0 +1,66 @@
+<TEST NAME="TEST4" FILE="OptionValidator.java">
+ <VERSION NUMBER="1" CHECKED="TRUE">
+     <LOCATION ORIG="25" NEW="25" />
+     <LOCATION ORIG="27" NEW="27" />
+     <LOCATION ORIG="29" NEW="29" />
+     <LOCATION ORIG="30" NEW="30" />
+     <LOCATION ORIG="32" NEW="32" />
+     <LOCATION ORIG="33" NEW="33" />
+     <LOCATION ORIG="37" NEW="37" />
+     <LOCATION ORIG="39" NEW="39" />
+     <LOCATION ORIG="40" NEW="40" />
+     <LOCATION ORIG="42" NEW="42" />
+     <LOCATION ORIG="43" NEW="43" />
+     <LOCATION ORIG="47" NEW="47" />
+     <LOCATION ORIG="51" NEW="51" />
+     <LOCATION ORIG="52" NEW="52" />
+     <LOCATION ORIG="55" NEW="55" />
+     <LOCATION ORIG="57" NEW="57" />
+     <LOCATION ORIG="58" NEW="58" />
+     <LOCATION ORIG="60" NEW="60" />
+     <LOCATION ORIG="62" NEW="62" />
+     <LOCATION ORIG="63" NEW="63" />
+     <LOCATION ORIG="66" NEW="66" />
+     <LOCATION ORIG="67" NEW="67" />
+     <LOCATION ORIG="68" NEW="68" />
+     <LOCATION ORIG="70" NEW="70" />
+     <LOCATION ORIG="71" NEW="71" />
+     <LOCATION ORIG="74" NEW="74" />
+     <LOCATION ORIG="75" NEW="75" />
+     <LOCATION ORIG="76" NEW="76" />
+     <LOCATION ORIG="77" NEW="77" />
+     <LOCATION ORIG="81" NEW="81" />
+ </VERSION>
+ <VERSION NUMBER="2" CHECKED="TRUE">
+     <LOCATION ORIG="25" NEW="25" />       <!-- class header unchanged -->
+     <LOCATION ORIG="27" NEW="48" />       <!-- javadoc line shifted down by new fields and search() -->
+     <LOCATION ORIG="29" NEW="61" />       <!-- javadoc @param shifted down -->
+     <LOCATION ORIG="30" NEW="62" />       <!-- javadoc @return edited -->
+     <LOCATION ORIG="32" NEW="64" />       <!-- isValidChar header shifted -->
+     <LOCATION ORIG="33" NEW="65" />       <!-- edited: now also accepts '-' -->
+     <LOCATION ORIG="37" NEW="69" />       <!-- javadoc line shifted -->
+     <LOCATION ORIG="39" NEW="82" />       <!-- javadoc @param shifted -->
+     <LOCATION ORIG="40" NEW="83" />       <!-- javadoc @return shifted -->
+     <LOCATION ORIG="42" NEW="85" />       <!-- isValidOpt header shifted -->
+     <LOCATION ORIG="43" NEW="86" />       <!-- edited: uses search(ADDITIONAL_OPTION_CHARS) -->
+     <LOCATION ORIG="47" NEW="90" />       <!-- javadoc shifted -->
+     <LOCATION ORIG="51" NEW="94" />       <!-- javadoc shifted -->
+     <LOCATION ORIG="52" NEW="95" />       <!-- javadoc edited: 'letters' -&gt; 'valid characters' -->
+     <LOCATION ORIG="55" NEW="111" />      <!-- javadoc shifted -->
+     <LOCATION ORIG="57" NEW="113" />      <!-- javadoc shifted -->
+     <LOCATION ORIG="58" NEW="114" />      <!-- javadoc shifted -->
+     <LOCATION ORIG="60" NEW="116" />      <!-- validate header shifted -->
+     <LOCATION ORIG="62" NEW="118" />      <!-- null check shifted -->
+     <LOCATION ORIG="63" NEW="119" />      <!-- shifted -->
+     <LOCATION ORIG="66" NEW="-1" />       <!-- deleted: single-character comment -->
+     <LOCATION ORIG="67" NEW="128" />      <!-- edited: length() == 1 -&gt; length() &gt; 1 -->
+     <LOCATION ORIG="68" NEW="-1" />       <!-- deleted: first char now read as chars[0] -->
+     <LOCATION ORIG="70" NEW="124" />      <!-- edited: isValidOpt(ch) -&gt; isValidOpt(chars[0]) -->
+     <LOCATION ORIG="71" NEW="125" />      <!-- edited: ch -&gt; chars[0] -->
+     <LOCATION ORIG="74" NEW="127" />      <!-- comment edited: 'multi character' -&gt; 'multi-character' -->
+     <LOCATION ORIG="75" NEW="129" />      <!-- loop rewritten: for-each -&gt; indexed loop from 1 -->
+     <LOCATION ORIG="76" NEW="130" />      <!-- edited: ch -&gt; chars[i] -->
+     <LOCATION ORIG="77" NEW="131" />      <!-- edited: ch -&gt; chars[i] -->
+     <LOCATION ORIG="81" NEW="135" />      <!-- return shifted -->
+ </VERSION>
+</TEST>

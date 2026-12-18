@@ -1,0 +1,9 @@
+# fix commit subject<TAB>commit(s) that really introduced the bug (separated by " | ")
+S1: fix #1 integer division in divide	S1: add divide
+S2: fix #2 average of empty array	S2: add Stats.average
+S3: fix #3 trim input before parsing	S3: add Parser.parse
+S4: fix #4 off-by-one in limit check	S4: add request limit check
+S5: fix #5 apply discount in total	S5: add Order.total
+S6: fix #6 null user in displayName	S6: add Greeter.displayName
+S7: fix #7 make bounds exclusive	S7: add Range.contains with lower bound | S7: add upper bound to contains
+S8: fix #8 header shows stale item count	S8: add Report.render

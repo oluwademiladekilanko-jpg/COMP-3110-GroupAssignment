@@ -1,34 +1,39 @@
-# COMP-3110 Project: Tracking Lines Across File Versions
+# COMP-3110 Group Project: Line Tracking Tool
 
-A Java tool that tells you, for every line of an old version of a file, which line it became in the
-new version (or `-1` if it was deleted). It re-implements the LHDiff technique (Asaduzzaman et al.,
-ICSM 2013) and adds four extensions of our own. It also includes an SZZ-style bonus tool that finds
-the commits that introduced bugs.
+For our COMP-3110 project we built a tool that tracks lines of code between two versions of a file.
+You give it an old file and a new file, and for every line in the old file it tells you which line it
+became in the new file, or `-1` if the line was deleted.
 
-| | Provided dataset (298 mappings) | Our dataset (137 mappings) |
+The approach is based on LHDiff (Asaduzzaman et al., ICSM 2013). We implemented its steps first, then
+looked at where it got things wrong and added a few changes of our own: keeping operators when we
+normalize lines, assigning matches globally instead of one line at a time, fixing matches that land on
+the second half of a split line, and handling several lines that were merged into one. We also did the
+bonus task (finding the commits that introduced bugs).
+
+How accurate it is:
+
+| | Professor's dataset (298 mappings) | Our dataset (137 mappings) |
 |---|---|---|
-| Exact-match baseline | 31.88% | 57.66% |
+| Exact matching only (our first version) | 31.88% | 57.66% |
 | LHDiff as published | 77.52% | 76.64% |
-| **Our tool (full)** | **87.92%** | **91.24%** |
+| Our final version | **87.92%** | **91.24%** |
 
-## Requirements
+## What you need
 
-- Java 17 or newer (`java -version`)
-- Maven (optional; plain `javac` also works)
-- git (only for the bonus tool)
+Java 17 or newer. Maven is optional, and git is only needed for the bonus part.
 
-## Build
+## Building
 
 With Maven:
 
 ```bash
-mvn package            # creates target/lhdiff-1.0.jar
+mvn package        # makes target/lhdiff-1.0.jar
 ```
 
-Without Maven (macOS / Linux / Git Bash):
+Without Maven (Mac, Linux or Git Bash):
 
 ```bash
-mkdir -p out
+mkdir out
 javac -d out $(find src/main/java -name "*.java")
 ```
 
@@ -39,15 +44,16 @@ mkdir out
 javac -d out (Get-ChildItem -Recurse src\main\java -Filter *.java).FullName
 ```
 
-The examples below use `-cp out`; with Maven, use `-cp target/classes` or `java -jar target/lhdiff-1.0.jar`.
+The commands below assume you built into `out`. If you used Maven, use `-cp target/classes` instead of
+`-cp out` (or `java -jar target/lhdiff-1.0.jar old new` for the main tool).
 
-## Track lines between two files (Task 1)
+## Running the tool
 
 ```bash
 java -cp out lhdiff.Main dataset/Calculator_1.java dataset/Calculator_2.java
 ```
 
-Output: one line per line of the old file, `oldLine newLine`, one-based, `-1` = no counterpart:
+It prints a header and then one line for each line of the old file:
 
 ```
 Old New
@@ -59,98 +65,106 @@ Old New
 26 -1
 ```
 
-Add `--config NAME` to run another configuration (see below).
+Line numbers start at 1, and `-1` means the line has no match in the new file. You can run an older
+version of the pipeline with `--config`, for example `--config lhdiff` (the list is below).
 
-## Evaluate (Task 3)
+## Running the evaluation
 
 ```bash
-java -cp out lhdiff.eval.Evaluator data/eclipseTest dataset          # full tool
-java -cp out lhdiff.eval.Evaluator -v data/eclipseTest dataset       # also list every wrong mapping
-java -cp out lhdiff.eval.Evaluator --compare data/eclipseTest dataset  # every configuration
+java -cp out lhdiff.eval.Evaluator data/eclipseTest dataset
 ```
 
-The evaluator prints total, correct, incorrect and accuracy per dataset plus the combined result,
-and splits errors into Reiss's categories: *change* (wrong line), *spurious* (mapped although
-deleted) and *eliminate* (reported deleted although it still exists).
+This runs the tool on every file pair in both folders, compares the output with the XML files, and
+prints the total, correct, incorrect and accuracy for each dataset and for both combined. It also counts
+the three kinds of mistakes from Reiss's paper: *change* (mapped to the wrong line), *spurious* (we
+mapped a line that was actually deleted) and *eliminate* (we said `-1` but the line still exists).
 
-| Configuration | What runs |
-|---|---|
-| `baseline` | exact matching of trimmed lines with LCS (our first version) |
-| `diff` | LHDiff normalization + LCS (Steps 1-2) |
-| `lhdiff` | Steps 1-5 as published |
-| `full` (default) | Steps 1-5 + our extensions |
-| `no-comments`, `no-operators`, `no-global`, `no-refine`, `no-merge` | full minus one extension |
+Options:
 
-## How it works
+- `-v` prints every wrong mapping
+- `--config NAME` runs one configuration
+- `--compare` runs all of them one after another
 
-1. **Preprocess** each line: collapse whitespace, remove punctuation except braces (LHDiff).
-   *Extensions:* keep operators as tokens, and remove comments from lines that also hold code.
-2. **Anchor unchanged lines** with a longest common subsequence (LCS), like Unix diff.
-3. **Candidates:** for each unmatched old line, the 15 unmatched new lines with the most similar
-   64-bit SimHash fingerprints of content and context (4 non-blank lines above and below).
-4. **Resolve:** score = 0.6 x Levenshtein similarity of the lines + 0.4 x cosine similarity of
-   their contexts; accept if >= 0.45. *Extension:* assign all pairs globally by score, one-to-one.
-5. **Line splits:** join up to 8 new lines; map to the first fragment if similarity >= 0.85.
-   *Extensions:* move a Step-4 match to the first fragment of a split, and detect lines **merged**
-   into one.
+Configurations:
 
-| Class | Responsibility |
-|---|---|
-| `Preprocessor` | Step 1 |
-| `DiffDetector` | Step 2 |
-| `SimHash`, `SimilarityUtil`, `SourceFile` | fingerprints, Levenshtein, cosine, per-line context |
-| `CandidateGenerator` | Step 3 |
-| `ConflictResolver` | Step 4 |
-| `LineSplitDetector`, `LineMergeDetector` | Step 5 and the merge extension |
-| `LHDiff`, `Options`, `Main` | pipeline, configurations, command line |
-| `eval.GroundTruthParser`, `eval.Evaluator` | read XML ground truth, compute accuracy |
-| `szz.GitRepo`, `szz.BugIntroducingFinder`, `szz.SzzEvaluation` | bonus task |
+- `baseline`: exact matching only (our first version)
+- `diff`: LHDiff's normalization plus LCS
+- `lhdiff`: LHDiff steps 1 to 5 as published
+- `full`: everything, this is the default
+- `no-comments`, `no-operators`, `no-global`, `no-refine`, `no-merge`: the full version with one of our
+  changes turned off (we used these for the ablation table in the report)
+
+## How it works (short version)
+
+1. Normalize each line: collapse spaces, drop punctuation but keep braces and operators, and remove
+   comments at the end of code lines.
+2. Match the lines that didn't change using LCS, the same idea Unix diff uses.
+3. For each line that's left, pick the 15 most similar candidates with 64-bit SimHash, using the line
+   itself and its context (the 4 lines above and below).
+4. Score each candidate as 0.6 x Levenshtein similarity of the lines + 0.4 x cosine similarity of their
+   contexts. Anything under 0.45 is dropped, and the rest are assigned best score first so each new line
+   is only used once.
+5. Look for split lines (join up to 8 lines, needs a similarity of 0.85) and merged lines.
+
+Each step has its own class in `src/main/java/lhdiff/`: `Preprocessor`, `DiffDetector`,
+`CandidateGenerator`, `ConflictResolver`, `LineSplitDetector` and `LineMergeDetector`, with `SimHash`,
+`SimilarityUtil` and `SourceFile` as helpers. `LHDiff` runs everything in order, and `Options` holds the
+configurations.
 
 ## Tests
+
+The test class is in `src/test`, so compile all of `src`:
 
 ```bash
 javac -d out $(find src -name "*.java")
 java -cp out lhdiff.SelfCheck
 ```
 
-## Dataset (Task 2)
+It should print `23 checks passed, 0 failed`.
 
-`dataset/` holds our five file pairs and their XML ground truth (137 mappings). See
-[dataset/README.md](dataset/README.md) for sources, change types and how mappings were decided.
-The instructor's dataset is in `data/eclipseTest/`.
+## Our dataset
 
-## Bonus: bug-introducing changes
+It's in `dataset/`: 5 file pairs with 137 mappings (26 of them are `-1`). We wrote the Calculator and
+Library pairs ourselves, and the other three come from real commits in Apache Commons CLI and
+psf/requests (one of them is a Python file). `dataset/README.md` has the commit hashes and the rules we
+followed when deciding the mappings. The professor's dataset is in `data/eclipseTest/`.
+
+## Bonus: finding bug-introducing commits
 
 ```bash
-bash bonus/create_history.sh /tmp/szz-demo          # builds a git history with 8 known bugs
+bash bonus/create_history.sh /tmp/szz-demo
 java -cp out lhdiff.szz.BugIntroducingFinder /tmp/szz-demo
 java -cp out lhdiff.szz.SzzEvaluation /tmp/szz-demo bonus/ground_truth.tsv
 ```
 
-The finder takes fix commits (subject contains fix, bug, defect, patch or `#number`), finds the
-lines each fix changed, and follows each line back through history with our tracker until its
-text last changed. Because the tracker ignores whitespace, comments and moves, it gets past
-commits that only reformat or move the buggy line, where `git blame` stops.
-On Windows, run the script from Git Bash.
+The script builds a small git repo with 8 bugs where we know which commit introduced each one. The
+finder looks for fix commits (messages with fix, bug, defect, patch or a `#number`), finds the lines each
+fix changed, and follows each line back through the history with our tracker until it reaches the commit
+where the line was written. Since the tracker ignores moves, indentation and comments, it gets past
+commits that only changed formatting, which is usually where `git blame` stops. On the demo repo it finds
+the right commit for 6 of the 8 fixes, compared to 2 for `git blame` and 5 for `git blame -w -M`.
+On Windows, run the script in Git Bash.
 
-## Repository layout
+## Folder layout
 
 ```
-src/main/java/lhdiff/        line tracker
+src/main/java/lhdiff/        the line tracker
 src/main/java/lhdiff/eval/   evaluation
-src/main/java/lhdiff/szz/    bonus tool
-src/test/java/lhdiff/        self-check tests
-data/eclipseTest/            instructor's dataset
-dataset/                     our new dataset
-bonus/                       demo history script and its ground truth
+src/main/java/lhdiff/szz/    bonus part
+src/test/java/lhdiff/        tests
+data/eclipseTest/            professor's dataset
+dataset/                     our dataset
+bonus/                       demo repo script and its answers
 ```
 
-## Acknowledgements
+## Credits
 
-- Algorithm and parameter values: M. Asaduzzaman, C. K. Roy, K. A. Schneider and M. Di Penta,
-  "LHDiff: A Language-Independent Hybrid Approach for Tracking Source Code Lines," ICSM 2013.
+- LHDiff: M. Asaduzzaman, C. K. Roy, K. A. Schneider and M. Di Penta, "LHDiff: A Language-Independent
+  Hybrid Approach for Tracking Source Code Lines," ICSM 2013. The steps and parameter values come from
+  this paper.
 - SimHash: M. Charikar, STOC 2002. Edit distance: V. I. Levenshtein, 1966.
-- Bug-introducing changes: J. Sliwerski, T. Zimmermann and A. Zeller, "When do changes induce fixes?", MSR 2005.
-- Provided benchmark: S. P. Reiss, "Tracking source locations," ICSE 2008.
-- Dataset files from Apache Commons CLI and psf/requests (Apache License 2.0).
-- No third-party libraries are used; only the Java standard library.
+- Bug-introducing changes: J. Sliwerski, T. Zimmermann and A. Zeller, "When do changes induce fixes?",
+  MSR 2005.
+- The professor's dataset comes from S. P. Reiss, "Tracking source locations," ICSE 2008.
+- Some dataset files come from Apache Commons CLI and psf/requests (both under the Apache License 2.0).
+- We only used the Java standard library, no outside packages.

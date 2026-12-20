@@ -12,11 +12,11 @@ bonus task (finding the commits that introduced bugs).
 
 How accurate it is:
 
-| | Professor's dataset (298 mappings) | Our dataset (137 mappings) |
+| | Professor's dataset (298 mappings) | Our dataset (446 mappings) |
 |---|---|---|
-| Exact matching only (our first version) | 31.88% | 57.66% |
-| LHDiff as published | 77.52% | 76.64% |
-| Our final version | **87.92%** | **91.24%** |
+| Exact matching only (our first version) | 31.88% | 46.19% |
+| LHDiff as published | 77.52% | 71.97% |
+| Our final version | **87.92%** | **78.70%** |
 
 ## What you need
 
@@ -124,9 +124,10 @@ It should print `23 checks passed, 0 failed`.
 
 ## Our dataset
 
-It's in `dataset/`: 5 file pairs with 137 mappings (26 of them are `-1`). We wrote the Calculator and
-Library pairs ourselves, and the other three come from real commits in Apache Commons CLI and
-psf/requests (one of them is a Python file). `dataset/README.md` has the commit hashes and the rules we
+It's in `dataset/`: 16 file pairs with 446 mappings (70 of them are `-1`). We wrote 13 of the pairs
+ourselves (Calculator, Library, Classroom, RestaurantOrder, PunchClock, ParkingGarage, PetShelter,
+GymMembership, MovieTheater, Inventory, Hotel, VendingMachine and GradeBook), and the other three come
+from real commits in Apache Commons CLI and psf/requests (one of them is a Python file). `dataset/README.md` has the commit hashes and the rules we
 followed when deciding the mappings. The professor's dataset is in `data/eclipseTest/`.
 
 ## Bonus: finding bug-introducing commits

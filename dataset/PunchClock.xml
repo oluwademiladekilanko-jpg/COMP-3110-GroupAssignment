@@ -1,0 +1,70 @@
+<TEST NAME="TEST5" FILE="PunchClock.java">
+ <VERSION NUMBER="1" CHECKED="TRUE">
+     <LOCATION ORIG="1" NEW="1" />
+     <LOCATION ORIG="3" NEW="3" />
+     <LOCATION ORIG="5" NEW="5" />
+     <LOCATION ORIG="6" NEW="6" />
+     <LOCATION ORIG="7" NEW="7" />
+     <LOCATION ORIG="8" NEW="8" />
+     <LOCATION ORIG="9" NEW="9" />
+     <LOCATION ORIG="11" NEW="11" />
+     <LOCATION ORIG="12" NEW="12" />
+     <LOCATION ORIG="13" NEW="13" />
+     <LOCATION ORIG="14" NEW="14" />
+     <LOCATION ORIG="15" NEW="15" />
+     <LOCATION ORIG="16" NEW="16" />
+     <LOCATION ORIG="19" NEW="19" />
+     <LOCATION ORIG="20" NEW="20" />
+     <LOCATION ORIG="21" NEW="21" />
+     <LOCATION ORIG="24" NEW="24" />
+     <LOCATION ORIG="25" NEW="25" />
+     <LOCATION ORIG="26" NEW="26" />
+     <LOCATION ORIG="29" NEW="29" />
+     <LOCATION ORIG="32" NEW="32" />
+     <LOCATION ORIG="37" NEW="37" />
+     <LOCATION ORIG="38" NEW="38" />
+     <LOCATION ORIG="41" NEW="41" />
+     <LOCATION ORIG="42" NEW="42" />
+     <LOCATION ORIG="44" NEW="44" />
+     <LOCATION ORIG="46" NEW="46" />
+     <LOCATION ORIG="47" NEW="47" />
+     <LOCATION ORIG="51" NEW="51" />
+     <LOCATION ORIG="52" NEW="52" />
+     <LOCATION ORIG="55" NEW="55" />
+     <LOCATION ORIG="56" NEW="56" />
+ </VERSION>
+ <VERSION NUMBER="2" CHECKED="TRUE">
+     <LOCATION ORIG="1" NEW="1" />     <!-- edited import -->
+     <LOCATION ORIG="3" NEW="3" />     <!-- class header -->
+     <LOCATION ORIG="5" NEW="8" />     <!-- edited: one worker became many -->
+     <LOCATION ORIG="6" NEW="-1" />    <!-- deleted: number is now a map key -->
+     <LOCATION ORIG="7" NEW="12" />    <!-- edited -->
+     <LOCATION ORIG="8" NEW="10" />    <!-- edited -->
+     <LOCATION ORIG="9" NEW="13" />    <!-- unchanged, shifted -->
+     <LOCATION ORIG="11" NEW="15" />   <!-- edited: only wage in constructor -->
+     <LOCATION ORIG="12" NEW="23" />   <!-- moved into addWorker -->
+     <LOCATION ORIG="13" NEW="-1" />   <!-- deleted -->
+     <LOCATION ORIG="14" NEW="16" />   <!-- moved to first line of constructor -->
+     <LOCATION ORIG="15" NEW="19" />   <!-- edited -->
+     <LOCATION ORIG="16" NEW="18" />   <!-- edited -->
+     <LOCATION ORIG="19" NEW="27" />   <!-- edited signature -->
+     <LOCATION ORIG="20" NEW="28" />   <!-- edited -->
+     <LOCATION ORIG="21" NEW="29" />   <!-- edited -->
+     <LOCATION ORIG="24" NEW="32" />   <!-- edited signature -->
+     <LOCATION ORIG="25" NEW="40" />   <!-- edited: shift appended with commas -->
+     <LOCATION ORIG="26" NEW="41" />   <!-- edited, moved down -->
+     <LOCATION ORIG="29" NEW="44" />   <!-- edited signature -->
+     <LOCATION ORIG="32" NEW="48" />   <!-- edited: parses "start-end" -->
+     <LOCATION ORIG="37" NEW="53" />   <!-- edited signature -->
+     <LOCATION ORIG="38" NEW="56" />   <!-- edited, now inside overtime check -->
+     <LOCATION ORIG="41" NEW="62" />   <!-- edited signature -->
+     <LOCATION ORIG="42" NEW="63" />   <!-- edited -->
+     <LOCATION ORIG="44" NEW="66" />   <!-- edited -->
+     <LOCATION ORIG="46" NEW="68" />   <!-- edited -->
+     <LOCATION ORIG="47" NEW="69" />   <!-- edited -->
+     <LOCATION ORIG="51" NEW="73" />   <!-- edited -->
+     <LOCATION ORIG="52" NEW="76" />   <!-- edited -->
+     <LOCATION ORIG="55" NEW="79" />   <!-- edited -->
+     <LOCATION ORIG="56" NEW="81" />   <!-- edited -->
+ </VERSION>
+</TEST>

@@ -1,0 +1,54 @@
+<TEST NAME="TEST9" FILE="MovieTheater.java">
+ <VERSION NUMBER="1" CHECKED="TRUE">
+     <LOCATION ORIG="1" NEW="1" />
+     <LOCATION ORIG="3" NEW="3" />
+     <LOCATION ORIG="4" NEW="4" />
+     <LOCATION ORIG="5" NEW="5" />
+     <LOCATION ORIG="7" NEW="7" />
+     <LOCATION ORIG="8" NEW="8" />
+     <LOCATION ORIG="9" NEW="9" />
+     <LOCATION ORIG="10" NEW="10" />
+     <LOCATION ORIG="11" NEW="11" />
+     <LOCATION ORIG="12" NEW="12" />
+     <LOCATION ORIG="13" NEW="13" />
+     <LOCATION ORIG="18" NEW="18" />
+     <LOCATION ORIG="19" NEW="19" />
+     <LOCATION ORIG="20" NEW="20" />
+     <LOCATION ORIG="21" NEW="21" />
+     <LOCATION ORIG="23" NEW="23" />
+     <LOCATION ORIG="24" NEW="24" />
+     <LOCATION ORIG="27" NEW="27" />
+     <LOCATION ORIG="28" NEW="28" />
+     <LOCATION ORIG="29" NEW="29" />
+     <LOCATION ORIG="31" NEW="31" />
+     <LOCATION ORIG="38" NEW="38" />
+     <LOCATION ORIG="41" NEW="41" />
+     <LOCATION ORIG="42" NEW="42" />
+ </VERSION>
+ <VERSION NUMBER="2" CHECKED="TRUE">
+     <LOCATION ORIG="1" NEW="4" />     <!-- class header, shifted by imports -->
+     <LOCATION ORIG="3" NEW="6" />     <!-- unchanged -->
+     <LOCATION ORIG="4" NEW="7" />     <!-- unchanged -->
+     <LOCATION ORIG="5" NEW="-1" />    <!-- deleted: price computed from showtime -->
+     <LOCATION ORIG="7" NEW="12" />    <!-- edited signature -->
+     <LOCATION ORIG="8" NEW="13" />    <!-- unchanged -->
+     <LOCATION ORIG="9" NEW="23" />    <!-- moved into getTicketPrice and edited -->
+     <LOCATION ORIG="10" NEW="16" />   <!-- unchanged -->
+     <LOCATION ORIG="11" NEW="17" />   <!-- edited loop -->
+     <LOCATION ORIG="12" NEW="-1" />   <!-- deleted: inner loop replaced by Arrays.fill -->
+     <LOCATION ORIG="13" NEW="18" />   <!-- edited -->
+     <LOCATION ORIG="18" NEW="26" />   <!-- edited signature -->
+     <LOCATION ORIG="19" NEW="29" />   <!-- unchanged -->
+     <LOCATION ORIG="20" NEW="30" />   <!-- edited -->
+     <LOCATION ORIG="21" NEW="31" />   <!-- unchanged -->
+     <LOCATION ORIG="23" NEW="33" />   <!-- unchanged -->
+     <LOCATION ORIG="24" NEW="35" />   <!-- unchanged -->
+     <LOCATION ORIG="27" NEW="44" />   <!-- unchanged, shifted -->
+     <LOCATION ORIG="28" NEW="45" />   <!-- edited: showtime added -->
+     <LOCATION ORIG="29" NEW="46" />   <!-- unchanged -->
+     <LOCATION ORIG="31" NEW="49" />   <!-- unchanged -->
+     <LOCATION ORIG="38" NEW="56" />   <!-- edited -->
+     <LOCATION ORIG="41" NEW="61" />   <!-- unchanged -->
+     <LOCATION ORIG="42" NEW="62" />   <!-- edited: uses getter -->
+ </VERSION>
+</TEST>

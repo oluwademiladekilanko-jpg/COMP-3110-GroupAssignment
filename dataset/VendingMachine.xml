@@ -1,0 +1,52 @@
+<TEST NAME="TEST12" FILE="VendingMachine.java">
+ <VERSION NUMBER="1" CHECKED="TRUE">
+     <LOCATION ORIG="1" NEW="1" />
+     <LOCATION ORIG="3" NEW="3" />
+     <LOCATION ORIG="4" NEW="4" />
+     <LOCATION ORIG="5" NEW="5" />
+     <LOCATION ORIG="6" NEW="6" />
+     <LOCATION ORIG="8" NEW="8" />
+     <LOCATION ORIG="9" NEW="9" />
+     <LOCATION ORIG="10" NEW="10" />
+     <LOCATION ORIG="13" NEW="13" />
+     <LOCATION ORIG="14" NEW="14" />
+     <LOCATION ORIG="15" NEW="15" />
+     <LOCATION ORIG="16" NEW="16" />
+     <LOCATION ORIG="17" NEW="17" />
+     <LOCATION ORIG="19" NEW="19" />
+     <LOCATION ORIG="20" NEW="20" />
+     <LOCATION ORIG="21" NEW="21" />
+     <LOCATION ORIG="25" NEW="25" />
+     <LOCATION ORIG="26" NEW="26" />
+     <LOCATION ORIG="27" NEW="27" />
+     <LOCATION ORIG="28" NEW="28" />
+     <LOCATION ORIG="34" NEW="34" />
+     <LOCATION ORIG="35" NEW="35" />
+     <LOCATION ORIG="36" NEW="36" />
+ </VERSION>
+ <VERSION NUMBER="2" CHECKED="TRUE">
+     <LOCATION ORIG="1" NEW="3" />     <!-- class header, shifted by import -->
+     <LOCATION ORIG="3" NEW="6" />     <!-- edited: array became a map -->
+     <LOCATION ORIG="4" NEW="7" />     <!-- edited -->
+     <LOCATION ORIG="5" NEW="8" />     <!-- edited -->
+     <LOCATION ORIG="6" NEW="9" />     <!-- unchanged -->
+     <LOCATION ORIG="8" NEW="25" />    <!-- unchanged, shifted -->
+     <LOCATION ORIG="9" NEW="30" />    <!-- unchanged -->
+     <LOCATION ORIG="10" NEW="31" />   <!-- edited: formatted output -->
+     <LOCATION ORIG="13" NEW="34" />   <!-- edited signature -->
+     <LOCATION ORIG="14" NEW="37" />   <!-- edited: now the second check -->
+     <LOCATION ORIG="15" NEW="38" />   <!-- edited -->
+     <LOCATION ORIG="16" NEW="39" />   <!-- edited -->
+     <LOCATION ORIG="17" NEW="40" />   <!-- edited -->
+     <LOCATION ORIG="19" NEW="42" />   <!-- edited -->
+     <LOCATION ORIG="20" NEW="43" />   <!-- edited -->
+     <LOCATION ORIG="21" NEW="45" />   <!-- edited -->
+     <LOCATION ORIG="25" NEW="49" />   <!-- unchanged -->
+     <LOCATION ORIG="26" NEW="50" />   <!-- unchanged -->
+     <LOCATION ORIG="27" NEW="51" />   <!-- unchanged -->
+     <LOCATION ORIG="28" NEW="52" />   <!-- unchanged -->
+     <LOCATION ORIG="34" NEW="59" />   <!-- edited -->
+     <LOCATION ORIG="35" NEW="60" />   <!-- edited -->
+     <LOCATION ORIG="36" NEW="61" />   <!-- unchanged, shifted -->
+ </VERSION>
+</TEST>

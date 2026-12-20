@@ -1,0 +1,66 @@
+<TEST NAME="TEST10" FILE="Inventory.java">
+ <VERSION NUMBER="1" CHECKED="TRUE">
+     <LOCATION ORIG="1" NEW="1" />
+     <LOCATION ORIG="3" NEW="3" />
+     <LOCATION ORIG="4" NEW="4" />
+     <LOCATION ORIG="5" NEW="5" />
+     <LOCATION ORIG="7" NEW="7" />
+     <LOCATION ORIG="8" NEW="8" />
+     <LOCATION ORIG="9" NEW="9" />
+     <LOCATION ORIG="10" NEW="10" />
+     <LOCATION ORIG="13" NEW="13" />
+     <LOCATION ORIG="14" NEW="14" />
+     <LOCATION ORIG="15" NEW="15" />
+     <LOCATION ORIG="16" NEW="16" />
+     <LOCATION ORIG="19" NEW="19" />
+     <LOCATION ORIG="21" NEW="21" />
+     <LOCATION ORIG="28" NEW="28" />
+     <LOCATION ORIG="29" NEW="29" />
+     <LOCATION ORIG="30" NEW="30" />
+     <LOCATION ORIG="31" NEW="31" />
+     <LOCATION ORIG="32" NEW="32" />
+     <LOCATION ORIG="33" NEW="33" />
+     <LOCATION ORIG="35" NEW="35" />
+     <LOCATION ORIG="36" NEW="36" />
+     <LOCATION ORIG="40" NEW="40" />
+     <LOCATION ORIG="42" NEW="42" />
+     <LOCATION ORIG="47" NEW="47" />
+     <LOCATION ORIG="48" NEW="48" />
+     <LOCATION ORIG="49" NEW="49" />
+     <LOCATION ORIG="50" NEW="50" />
+     <LOCATION ORIG="51" NEW="51" />
+     <LOCATION ORIG="52" NEW="52" />
+ </VERSION>
+ <VERSION NUMBER="2" CHECKED="TRUE">
+     <LOCATION ORIG="1" NEW="3" />     <!-- class header, shifted by import -->
+     <LOCATION ORIG="3" NEW="8" />     <!-- edited: arrays became a name -> quantity map -->
+     <LOCATION ORIG="4" NEW="-1" />    <!-- deleted: merged into stock map -->
+     <LOCATION ORIG="5" NEW="-1" />    <!-- deleted -->
+     <LOCATION ORIG="7" NEW="12" />    <!-- edited -->
+     <LOCATION ORIG="8" NEW="13" />    <!-- edited -->
+     <LOCATION ORIG="9" NEW="-1" />    <!-- deleted -->
+     <LOCATION ORIG="10" NEW="-1" />   <!-- deleted -->
+     <LOCATION ORIG="13" NEW="17" />   <!-- edited signature -->
+     <LOCATION ORIG="14" NEW="18" />   <!-- edited -->
+     <LOCATION ORIG="15" NEW="-1" />   <!-- deleted: merged into the stock.put line -->
+     <LOCATION ORIG="16" NEW="-1" />   <!-- deleted -->
+     <LOCATION ORIG="19" NEW="-1" />   <!-- deleted method -->
+     <LOCATION ORIG="21" NEW="-1" />   <!-- deleted method -->
+     <LOCATION ORIG="28" NEW="23" />   <!-- unchanged, shifted -->
+     <LOCATION ORIG="29" NEW="28" />   <!-- edited, moved below the check -->
+     <LOCATION ORIG="30" NEW="24" />   <!-- edited condition -->
+     <LOCATION ORIG="31" NEW="25" />   <!-- unchanged -->
+     <LOCATION ORIG="32" NEW="29" />   <!-- edited: else-if became its own if -->
+     <LOCATION ORIG="33" NEW="30" />   <!-- edited -->
+     <LOCATION ORIG="35" NEW="33" />   <!-- edited -->
+     <LOCATION ORIG="36" NEW="34" />   <!-- unchanged -->
+     <LOCATION ORIG="40" NEW="44" />   <!-- unchanged, shifted -->
+     <LOCATION ORIG="42" NEW="48" />   <!-- edited -->
+     <LOCATION ORIG="47" NEW="54" />   <!-- edited -->
+     <LOCATION ORIG="48" NEW="55" />   <!-- edited -->
+     <LOCATION ORIG="49" NEW="56" />   <!-- edited -->
+     <LOCATION ORIG="50" NEW="58" />   <!-- unchanged -->
+     <LOCATION ORIG="51" NEW="-1" />   <!-- deleted -->
+     <LOCATION ORIG="52" NEW="61" />   <!-- unchanged, shifted -->
+ </VERSION>
+</TEST>

@@ -1,0 +1,62 @@
+<TEST NAME="TEST3" FILE="Classroom.java">
+ <VERSION NUMBER="1" CHECKED="TRUE">
+     <LOCATION ORIG="1" NEW="1" />
+     <LOCATION ORIG="3" NEW="3" />
+     <LOCATION ORIG="5" NEW="5" />
+     <LOCATION ORIG="6" NEW="6" />
+     <LOCATION ORIG="7" NEW="7" />
+     <LOCATION ORIG="8" NEW="8" />
+     <LOCATION ORIG="10" NEW="10" />
+     <LOCATION ORIG="11" NEW="11" />
+     <LOCATION ORIG="13" NEW="13" />
+     <LOCATION ORIG="14" NEW="14" />
+     <LOCATION ORIG="17" NEW="17" />
+     <LOCATION ORIG="18" NEW="18" />
+     <LOCATION ORIG="19" NEW="19" />
+     <LOCATION ORIG="20" NEW="20" />
+     <LOCATION ORIG="23" NEW="23" />
+     <LOCATION ORIG="24" NEW="24" />
+     <LOCATION ORIG="25" NEW="25" />
+     <LOCATION ORIG="27" NEW="27" />
+     <LOCATION ORIG="31" NEW="31" />
+     <LOCATION ORIG="32" NEW="32" />
+     <LOCATION ORIG="35" NEW="35" />
+     <LOCATION ORIG="36" NEW="36" />
+     <LOCATION ORIG="37" NEW="37" />
+     <LOCATION ORIG="41" NEW="41" />
+     <LOCATION ORIG="42" NEW="42" />
+     <LOCATION ORIG="44" NEW="44" />
+     <LOCATION ORIG="45" NEW="45" />
+     <LOCATION ORIG="46" NEW="46" />
+ </VERSION>
+ <VERSION NUMBER="2" CHECKED="TRUE">
+     <LOCATION ORIG="1" NEW="1" />     <!-- import unchanged -->
+     <LOCATION ORIG="3" NEW="4" />     <!-- class header, shifted by new import -->
+     <LOCATION ORIG="5" NEW="7" />     <!-- edited: field made static and initialized -->
+     <LOCATION ORIG="6" NEW="8" />     <!-- edited: field made static and initialized -->
+     <LOCATION ORIG="7" NEW="13" />    <!-- edited: genres initialized where declared, moved -->
+     <LOCATION ORIG="8" NEW="9" />     <!-- edited: idNum made static, moved up -->
+     <LOCATION ORIG="10" NEW="17" />   <!-- edited: constructor no longer takes size -->
+     <LOCATION ORIG="11" NEW="-1" />   <!-- deleted: array creation moved into field declaration -->
+     <LOCATION ORIG="13" NEW="-1" />   <!-- deleted: genres creation moved into field declaration -->
+     <LOCATION ORIG="14" NEW="-1" />   <!-- deleted: idNum = 0 moved into field declaration -->
+     <LOCATION ORIG="17" NEW="23" />   <!-- replaced: addClassroom became classData -->
+     <LOCATION ORIG="18" NEW="27" />   <!-- edited: slot instead of idNum, ID parsed from input -->
+     <LOCATION ORIG="19" NEW="28" />   <!-- edited: stores empty member list -->
+     <LOCATION ORIG="20" NEW="19" />   <!-- moved: idNum++ now happens in the constructor -->
+     <LOCATION ORIG="23" NEW="57" />   <!-- edited: id parameter removed -->
+     <LOCATION ORIG="24" NEW="59" />   <!-- edited: condition rewritten (containsKey -> isEmpty) -->
+     <LOCATION ORIG="25" NEW="62" />   <!-- moved: append branch is now the else branch -->
+     <LOCATION ORIG="27" NEW="60" />   <!-- moved: first-member branch is now the if branch -->
+     <LOCATION ORIG="31" NEW="66" />   <!-- edited: id parameter removed -->
+     <LOCATION ORIG="32" NEW="67" />   <!-- edited: looks up id by slot -->
+     <LOCATION ORIG="35" NEW="74" />   <!-- shifted -->
+     <LOCATION ORIG="36" NEW="75" />   <!-- edited: for-each loop -->
+     <LOCATION ORIG="37" NEW="76" />   <!-- edited: g instead of genres[i] -->
+     <LOCATION ORIG="41" NEW="80" />   <!-- main header, shifted -->
+     <LOCATION ORIG="42" NEW="82" />   <!-- edited: no-argument constructor -->
+     <LOCATION ORIG="44" NEW="85" />   <!-- edited: addMember without id -->
+     <LOCATION ORIG="45" NEW="86" />   <!-- edited: prints genre and members -->
+     <LOCATION ORIG="46" NEW="87" />   <!-- edited: renamed object -->
+ </VERSION>
+</TEST>

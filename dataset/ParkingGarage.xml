@@ -1,0 +1,64 @@
+<TEST NAME="TEST6" FILE="ParkingGarage.java">
+ <VERSION NUMBER="1" CHECKED="TRUE">
+     <LOCATION ORIG="1" NEW="1" />
+     <LOCATION ORIG="3" NEW="3" />
+     <LOCATION ORIG="4" NEW="4" />
+     <LOCATION ORIG="5" NEW="5" />
+     <LOCATION ORIG="6" NEW="6" />
+     <LOCATION ORIG="8" NEW="8" />
+     <LOCATION ORIG="9" NEW="9" />
+     <LOCATION ORIG="10" NEW="10" />
+     <LOCATION ORIG="11" NEW="11" />
+     <LOCATION ORIG="12" NEW="12" />
+     <LOCATION ORIG="15" NEW="15" />
+     <LOCATION ORIG="17" NEW="17" />
+     <LOCATION ORIG="18" NEW="18" />
+     <LOCATION ORIG="19" NEW="19" />
+     <LOCATION ORIG="20" NEW="20" />
+     <LOCATION ORIG="24" NEW="24" />
+     <LOCATION ORIG="28" NEW="28" />
+     <LOCATION ORIG="29" NEW="29" />
+     <LOCATION ORIG="30" NEW="30" />
+     <LOCATION ORIG="31" NEW="31" />
+     <LOCATION ORIG="32" NEW="32" />
+     <LOCATION ORIG="35" NEW="35" />
+     <LOCATION ORIG="36" NEW="36" />
+     <LOCATION ORIG="41" NEW="41" />
+     <LOCATION ORIG="42" NEW="42" />
+     <LOCATION ORIG="44" NEW="44" />
+     <LOCATION ORIG="50" NEW="50" />
+     <LOCATION ORIG="51" NEW="51" />
+     <LOCATION ORIG="54" NEW="54" />
+ </VERSION>
+ <VERSION NUMBER="2" CHECKED="TRUE">
+     <LOCATION ORIG="1" NEW="3" />     <!-- class header, shifted by import -->
+     <LOCATION ORIG="3" NEW="-1" />    <!-- deleted: a null plate now means empty -->
+     <LOCATION ORIG="4" NEW="7" />     <!-- unchanged, shifted -->
+     <LOCATION ORIG="5" NEW="-1" />    <!-- deleted: map size used instead -->
+     <LOCATION ORIG="6" NEW="10" />    <!-- unchanged, shifted -->
+     <LOCATION ORIG="8" NEW="12" />    <!-- edited -->
+     <LOCATION ORIG="9" NEW="-1" />    <!-- deleted -->
+     <LOCATION ORIG="10" NEW="13" />   <!-- unchanged -->
+     <LOCATION ORIG="11" NEW="-1" />   <!-- deleted -->
+     <LOCATION ORIG="12" NEW="15" />   <!-- edited: rate is now a parameter -->
+     <LOCATION ORIG="15" NEW="22" />   <!-- unchanged, shifted -->
+     <LOCATION ORIG="17" NEW="28" />   <!-- edited condition -->
+     <LOCATION ORIG="18" NEW="-1" />   <!-- deleted -->
+     <LOCATION ORIG="19" NEW="29" />   <!-- unchanged -->
+     <LOCATION ORIG="20" NEW="30" />   <!-- edited: map replaces the counter -->
+     <LOCATION ORIG="24" NEW="34" />   <!-- edited -->
+     <LOCATION ORIG="28" NEW="38" />   <!-- edited signature -->
+     <LOCATION ORIG="29" NEW="-1" />   <!-- deleted -->
+     <LOCATION ORIG="30" NEW="43" />   <!-- unchanged -->
+     <LOCATION ORIG="31" NEW="39" />   <!-- edited: map removal replaces the counter -->
+     <LOCATION ORIG="32" NEW="44" />   <!-- edited: daily maximum -->
+     <LOCATION ORIG="35" NEW="18" />   <!-- moved to top of class -->
+     <LOCATION ORIG="36" NEW="19" />   <!-- edited, moved -->
+     <LOCATION ORIG="41" NEW="50" />   <!-- edited: if/else became a ternary -->
+     <LOCATION ORIG="42" NEW="51" />   <!-- edited -->
+     <LOCATION ORIG="44" NEW="-1" />   <!-- deleted: merged into the ternary -->
+     <LOCATION ORIG="50" NEW="56" />   <!-- edited -->
+     <LOCATION ORIG="51" NEW="57" />   <!-- edited: first park call (the later one is a repeat) -->
+     <LOCATION ORIG="54" NEW="61" />   <!-- edited -->
+ </VERSION>
+</TEST>
